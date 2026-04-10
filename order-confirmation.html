@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Success | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Back to Home</a>
+            </nav>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <div class="container mt-50 text-center">
+        <i class="far fa-check-circle" style="color: green; font-size: 100px;"></i>
+        <h1 class="mt-20">Order Successful!</h1>
+        <p class="mt-20">Thank you for buying from our store. Your clothes will arrive soon.</p>
+        
+        <!-- ORDER DETAILS -->
+        <div style="border: 1px solid #ccc; padding: 20px; width: 50%; margin: 30px auto; text-align: left;">
+            <h3>Order Info</h3>
+            <br>
+            <p><strong>Order Number:</strong> #12345</p>
+            <p><strong>Total Paid:</strong> $128.51</p>
+            <p><strong>Status:</strong> Processing...</p>
+        </div>
+
+        <a href="index.html" class="btn">Return to Shop</a>
+    </div>
+
+    <!-- FOOTER START -->
+    <footer class="footer mt-50">
+        <div class="container">
+            <p class="text-center">LuxeWear 2026</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // Clear the cart securely upon successful order
+        localStorage.removeItem('cart');
+    </script>
+</body>
+</html>

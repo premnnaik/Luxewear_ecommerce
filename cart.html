@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Cart | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="category.html">Categories</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="cart.html" class="active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <div class="bg-light text-center">
+        <h1>Your Shopping Cart</h1>
+    </div>
+
+    <!-- MAIN CART CONTENT -->
+    <div class="container mt-50">
+        <table class="cart-table" id="cartTable">
+            <thead>
+                <tr>
+                    <th>Item image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cartBody">
+                <!-- Javascript Injection -->
+            </tbody>
+        </table>
+
+        <!-- CART SUMMARY -->
+        <div style="float: right; width: 300px; background: #eee; padding: 20px; margin-top: 30px;">
+            <h3>Total Amount</h3>
+            <p>Subtotal: $<span id="cartSubtotal">0.00</span></p>
+            <p>Tax (8%): $<span id="cartTax">0.00</span></p>
+            <hr style="margin: 10px 0;">
+            <p style="font-size: 20px; font-weight: bold;">Final Total: $<span id="cartFinal">0.00</span></p>
+            <br>
+            <a href="checkout.html" class="btn btn-accent btn-block">Checkout Now</a>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+
+    <!-- FOOTER START -->
+    <footer class="footer mt-50">
+        <div class="container">
+            <p class="text-center">Copyright LuxeWear 2026</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        $(document).ready(function() {
+            function renderCart() {
+                let cart = getCart();
+                let tbody = $('#cartBody');
+                tbody.empty();
+                
+                let subtotal = 0;
+
+                if(cart.length === 0) {
+                    tbody.html('<tr><td colspan="6" style="text-align:center; padding: 20px;">Your cart is empty. <a href="products.html">Go shopping!</a></td></tr>');
+                    $('#cartSubtotal').text('0.00');
+                    $('#cartTax').text('0.00');
+                    $('#cartFinal').text('0.00');
+                    return;
+                }
+
+                cart.forEach((item, index) => {
+                    let totalLine = item.price * item.qty;
+                    subtotal += totalLine;
+
+                    let row = `
+                        <tr>
+                            <td><img src="${item.img}" alt="${item.title}" width="80" style="object-fit:cover; height:80px;"></td>
+                            <td>${item.title}<br><small>Size: ${item.size}</small></td>
+                            <td>$${item.price.toFixed(2)}</td>
+                            <td><input type="number" data-index="${index}" class="qty-spin" value="${item.qty}" min="1" style="width: 50px; padding: 5px;"></td>
+                            <td>$${totalLine.toFixed(2)}</td>
+                            <td><a href="#" class="remove-item" data-index="${index}" style="color:red;"><i class="fas fa-trash"></i></a></td>
+                        </tr>
+                    `;
+                    tbody.append(row);
+                });
+
+                let tax = subtotal * 0.08;
+                let final = subtotal + tax;
+                
+                $('#cartSubtotal').text(subtotal.toFixed(2));
+                $('#cartTax').text(tax.toFixed(2));
+                $('#cartFinal').text(final.toFixed(2));
+                
+                updateCartBadge();
+            }
+
+            renderCart();
+
+            // Event Listeners for dynamic updates
+            $('#cartBody').on('change', '.qty-spin', function() {
+                let index = parseInt($(this).attr('data-index'));
+                let newQty = parseInt($(this).val());
+                let cart = getCart();
+                cart[index].qty = newQty;
+                saveCart(cart);
+                renderCart();
+            });
+
+            $('#cartBody').on('click', '.remove-item', function(e) {
+                e.preventDefault();
+                let index = parseInt($(this).attr('data-index'));
+                let cart = getCart();
+                cart.splice(index, 1);
+                saveCart(cart);
+                renderCart();
+            });
+        });
+    </script>
+</body>
+</html>

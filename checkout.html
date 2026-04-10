@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Checkout | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+            </nav>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <div class="bg-light text-center">
+        <h1>Checkout</h1>
+    </div>
+
+    <!-- CHECKOUT BOX -->
+    <div class="container mt-50 checkout-layout">
+        
+        <!-- LEFT SIDE: FORM -->
+        <div class="checkout-form">
+            <h2>Shipping Details</h2>
+            <br>
+            <form action="order-confirmation.html">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Credit Card Number</label>
+                    <input type="number" class="form-control" placeholder="1234 5678 9101 1121" required>
+                </div>
+                <button type="submit" class="btn btn-accent">Place Order</button>
+            </form>
+        </div>
+
+        <!-- RIGHT SIDE: SUMMARY -->
+        <div class="order-summary" id="orderSummaryBox">
+            <h2>Order Summary</h2>
+            <br>
+            <div id="summaryList">
+                <!-- Rendered by JS -->
+            </div>
+            <hr style="margin: 15px 0;">
+            <p><strong>Total: $<span id="checkoutTotal">0.00</span></strong></p>
+            <p style="font-size: 12px; color: #777;">(Includes tax)</p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER START -->
+    <footer class="footer mt-50">
+        <div class="container">
+            <p class="text-center">Copyright 2026 LuxeWear</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        $(document).ready(function() {
+            let cart = getCart();
+            let sumDiv = $('#summaryList');
+            let subtotal = 0;
+
+            if(cart.length === 0) {
+                sumDiv.html('<p>No items in cart.</p>');
+                return;
+            }
+
+            cart.forEach(item => {
+                let lineTotal = item.price * item.qty;
+                subtotal += lineTotal;
+                sumDiv.append(`<p style="margin-bottom: 5px;">${item.qty}x ${item.title}: $${lineTotal.toFixed(2)}</p>`);
+            });
+
+            let final = subtotal + (subtotal * 0.08); // add tax
+            $('#checkoutTotal').text(final.toFixed(2));
+        });
+    </script>
+</body>
+</html>

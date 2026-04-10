@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Contact Us | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="category.html">Categories</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html" class="active">Contact Us</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="search.html"><i class="fas fa-search"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <div class="bg-light text-center">
+        <h1>Contact Us</h1>
+    </div>
+
+    <!-- MAIN CONTACT CONTENT -->
+    <div class="container mt-50 contact-layout">
+        
+        <!-- LEFT SIDE: INFO -->
+        <div class="contact-info">
+            <h2>Our Address</h2>
+            <br>
+            <p>123 Fashion Ave</p>
+            <p>New York, NY 10001</p>
+            <br>
+            <p>Phone: 1-800-456-7890</p>
+            <p>Email: support@luxewear.com</p>
+        </div>
+        
+        <!-- RIGHT SIDE: FORM -->
+        <div class="contact-form-wrapper">
+            <h2>Send us a Message</h2>
+            <br>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="name" class="form-control">
+                    <div id="nameError" class="error-msg"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" class="form-control">
+                    <div id="emailError" class="error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="subject" class="form-control">
+                    <div id="subjectError" class="error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="message" class="form-control" style="height: 100px;"></textarea>
+                    <div id="messageError" class="error-msg"></div>
+                </div>
+
+                <button type="submit" class="btn btn-accent mt-20">Send Email</button>
+            </form>
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER START -->
+    <footer class="footer mt-50">
+        <div class="container">
+            <p class="text-center">Copyright LuxeWear 2026</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

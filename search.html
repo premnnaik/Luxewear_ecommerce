@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Search | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="category.html">Categories</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="search.html" class="active"><i class="fas fa-search"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <div class="bg-light text-center">
+        <h1>Search Store</h1>
+        
+        <!-- SEARCH BAR FORM -->
+        <div class="mt-20">
+            <form action="search.html" method="GET">
+                <input type="text" name="q" id="searchInput" placeholder="Search for 'shirt', 'bag', etc..." style="padding: 10px; width: 300px;">
+                <button type="submit" class="btn">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN SEARCH RESULTS -->
+    <div class="container mt-50" style="min-height: 400px;">
+        <h2 id="searchQueryText">Enter a search term above...</h2>
+        <p id="searchCountText"></p>
+        <hr style="margin: 20px 0;">
+
+        <!-- RESULTS GRID -->
+        <div id="searchResults" class="products-grid" style="justify-content: flex-start;">
+            <!-- Items injected by JavaScript -->
+        </div>
+
+    </div>
+
+    <!-- FOOTER START -->
+    <footer class="footer mt-50">
+        <div class="container">
+            <p class="text-center">Copyright 2026 LuxeWear</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Read URL for "q" query parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            
+            if (query && query.trim() !== '') {
+                // Update text
+                $('#searchInput').val(query);
+                $('#searchQueryText').text('You searched for "' + query + '"');
+                
+                // Filter the global productsDB from main.js
+                let matches = productsDB.filter(p => p.title.toLowerCase().includes(query.toLowerCase()));
+                $('#searchCountText').text('Found ' + matches.length + ' item(s).');
+                
+                // Loop items and generate HTML
+                let htmlStr = '';
+                matches.forEach(p => {
+                    htmlStr += `
+                        <div class="product-card" style="width: 22%; margin: 1.5%;">
+                            <img src="${p.img}" alt="${p.title}" style="width:100%; height:250px; object-fit:cover;">
+                            <h3 class="product-title">${p.title}</h3>
+                            <p class="product-price">$${p.price.toFixed(2)}</p>
+                            <a href="product-view.html?id=${p.id}" class="btn btn-accent mt-20">View</a>
+                        </div>
+                    `;
+                });
+
+                // Display items or error
+                if(matches.length === 0) {
+                    $('#searchResults').html('<p style="color:red; margin:20px;">Sorry, no products matched your search. Try "shirt" or "bag".</p>');
+                } else {
+                    $('#searchResults').html(htmlStr);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

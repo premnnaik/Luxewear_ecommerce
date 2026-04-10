@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Product View | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="category.html">Categories</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="search.html"><i class="fas fa-search"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <!-- SINGLE PRODUCT BOX -->
+    <div class="container mt-50 single-product-wrap">
+        
+        <!-- IMAGE SIDE -->
+        <div class="product-gallery">
+            <img src="https://via.placeholder.com/800" alt="Product" id="mainImage">
+            <br><br>
+            <div class="thumbnail-row">
+                <img src="https://via.placeholder.com/300" alt="Thumb" id="thumb1">
+                <img src="https://via.placeholder.com/301" alt="Thumb" id="thumb2">
+                <img src="https://via.placeholder.com/302" alt="Thumb" id="thumb3">
+            </div>
+        </div>
+        
+        <!-- TEXT SIDE -->
+        <div class="product-details">
+            <p>Luxury Collection</p>
+            <h1 id="viewTitle">Loading Product...</h1>
+            <p style="color: gold;">Reviews: 5/5 Stars</p>
+            <h2 class="product-price mt-20" id="viewPrice">$--.--</h2>
+            <br>
+            <p class="text-light">
+                This item is crafted from premium materials, perfect for any occasion. Designed for comfort, durability, and a flawless look.
+            </p>
+            <br>
+            <h3>Size:</h3>
+            <select style="padding: 10px; margin-top: 5px;" id="sizeSelect">
+                <option>Small</option>
+                <option>Medium</option>
+                <option>Large</option>
+            </select>
+            <br><br>
+
+            <!-- FORM START -->
+            <form id="addToCartForm">
+                <input type="number" id="qtyInput" value="1" min="1" style="padding: 10px; width: 50px;">
+                <button type="submit" class="btn btn-accent">Add to Cart</button>
+            </form>
+            <div id="addSuccess" style="color: green; margin-top: 10px; display: none;">Successfully added to cart!</div>
+            <br>
+            <hr>
+            <br>
+            <p>Free shipping over $100</p>
+            <p>Easy returns if you don't like it.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER START -->
+    <footer class="footer mt-50">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>LuxeWear</h4>
+                <p>The best online fashion shop.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        $(document).ready(function() {
+            // 1. Get Product ID
+            const urlParams = new URLSearchParams(window.location.search);
+            let pId = urlParams.get('id');
+            if(!pId) pId = 'casual_shirt'; // default fallback
+            
+            // 2. Load Product
+            const product = productsDB.find(p => p.id === pId);
+            if(product) {
+                $('#viewTitle').text(product.title);
+                $('#viewPrice').text('$' + product.price.toFixed(2));
+                $('#mainImage').attr('src', product.img);
+                $('#thumb1').attr('src', product.img);
+                document.title = product.title + ' | LuxeWear';
+            }
+
+            // 3. Handle Add to Cart
+            $('#addToCartForm').on('submit', function(e) {
+                e.preventDefault();
+                let qty = parseInt($('#qtyInput').val());
+                let size = $('#sizeSelect').val();
+                
+                let cart = getCart();
+                // Check if item already exists with same size
+                let existingItem = cart.find(i => i.id === product.id && i.size === size);
+                if (existingItem) {
+                    existingItem.qty += qty;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        title: product.title,
+                        price: parseFloat(product.price),
+                        img: product.img,
+                        qty: qty,
+                        size: size
+                    });
+                }
+                
+                saveCart(cart);
+                updateCartBadge();
+                
+                $('#addSuccess').stop().fadeIn().delay(2000).fadeOut();
+            });
+        });
+    </script>
+</body>
+</html>

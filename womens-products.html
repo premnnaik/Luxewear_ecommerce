@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<!-- HEADER SECTION -->
+<head>
+    <title>Women's Collection | LuxeWear</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR START -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Luxe<span>Wear</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="category.html">Categories</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="search.html"><i class="fas fa-search"></i></a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- NAVBAR END -->
+
+    <div class="bg-light text-center">
+        <h1>Women's Collection</h1>
+        <p class="text-light">Browse our beautiful clothing for women.</p>
+    </div>
+
+    <!-- MAIN PRODUCTS SECTION -->
+    <div class="container mt-50 products-layout">
+        <!-- SIDEBAR -->
+        <div class="filter-sidebar">
+            <div class="mt-20">
+                <h3>Select Category</h3>
+                <ul>
+                    <li><a href="products.html">All Products</a></li>
+                    <li><a href="mens-products.html">Men</a></li>
+                    <li><a href="womens-products.html" style="font-weight:bold; color:#c9a073;">Women</a></li>
+                    <li><a href="accessories-products.html">Accessories</a></li>
+                    <li><a href="dresses.html">Dresses</a></li>
+                </ul>
+            </div>
+            <div class="mt-20">
+                <h3>Filter by Price</h3>
+                <input type="range" id="priceRange" min="0" max="250" value="250" style="width: 100%;">
+                <p>$0 - $<span id="priceValue">250</span></p>
+                <button id="filterBtn" class="btn mt-20">Filter</button>
+            </div>
+        </div>
+        
+        <!-- PRODUCT GRID -->
+        <div class="products-grid" data-category="womens">
+        </div>
+    </div>
+    <!-- MAIN PRODUCTS SECTION END -->
+
+    <!-- FOOTER START -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>LuxeWear</h4>
+                <p>The best online fashion shop for everyone.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="category.html">Men</a></li>
+                    <li><a href="category.html">Women</a></li>
+                    <li><a href="category.html">Accessories</a></li>
+                    <li><a href="dresses.html">Dresses</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>123 Fashion Ave</p>
+                <p>support@luxewear.com</p>
+                <p>1-800-456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright 2026 LuxeWear.</p>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
